@@ -1,0 +1,188 @@
+[
+  {
+    "id": "ce277dc7-515b-45d5-a7fb-ce835a428b39",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Streaming 750: Streamer Dad",
+    "score": 2.0
+  },
+  {
+    "id": "44766a62-acc9-4d08-903b-1d8c2f957659",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Japanese 350: Anime Sub v. Dub",
+    "score": 2.0
+  },
+  {
+    "id": "41b98e27-91d7-41c2-b34c-2d35f92f271a",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Psychology 461: Family Freud",
+    "score": 1.0
+  },
+  {
+    "id": "61f2cdf5-b79f-4e99-9d60-5eec40e48f02",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Mixology 151: Fake ALCHemy",
+    "score": 1.0
+  },
+  {
+    "id": "582e8701-92d1-4968-8da3-ca9fbe435902",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Religion 205: Curse of The Jacket Man",
+    "score": 0.0
+  },
+  {
+    "id": "a29d4d06-bc45-4b72-a8cd-dd7015c5bf22",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "History 564: Baby Showered",
+    "score": 0.0
+  },
+  {
+    "id": "584185f2-7d00-4e56-a322-33b4b779a1a3",
+    "scorecardId": "e1e1decb-eba1-4902-bff1-11ea46caf1f6",
+    "segmentId": "Film 60: Kindergarten Godfather",
+    "score": 1.0
+  },
+  {
+    "id": "681d89eb-b547-4655-89a4-8d6926f60665",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Psychology 461: Family Freud",
+    "score": 1.0
+  },
+  {
+    "id": "a34b6bf1-6ef1-40e3-ac1a-4d59888a0231",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Mixology 151: Fake ALCHemy",
+    "score": 1.0
+  },
+  {
+    "id": "07faf50a-9c98-46b3-b383-da3812d6ea9b",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Religion 205: Curse of The Jacket Man",
+    "score": 1.0
+  },
+  {
+    "id": "42401766-1914-4c04-992c-603eb53c7abb",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "History 564: Baby Showered",
+    "score": 1.0
+  },
+  {
+    "id": "bae31e01-2699-44b4-b6ba-0e30d9295393",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Japanese 350: Anime Sub v. Dub",
+    "score": 1.0
+  },
+  {
+    "id": "fe657368-52aa-4fa5-9453-f778784da043",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Divination 330: Cootie Catcher",
+    "score": 1.0
+  },
+  {
+    "id": "bbeac033-d9db-457f-8526-a9a70445eac7",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Streaming 750: Streamer Dad",
+    "score": 2.0
+  },
+  {
+    "id": "2384d2fc-d72c-4cff-a175-bd3b4882862b",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Film 60: Kindergarten Godfather",
+    "score": 1.0
+  },
+  {
+    "id": "ab156b0c-427d-44bf-a618-09f6039a8cdc",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Chiropractic 345: The Sounds of Pop",
+    "score": 1.0
+  },
+  {
+    "id": "a3c81900-e526-4d98-8c10-5878788f4267",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "Communication 105: Dinner Date",
+    "score": 1.0
+  },
+  {
+    "id": "4301bc48-66af-478e-a5c9-c0d56cbfe4a3",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Communication 105: Dinner Date",
+    "score": 2.0
+  },
+  {
+    "id": "9fe09f92-9a88-4703-a885-82e7faa9db31",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Vanity 101: Funny University Talk Back",
+    "score": 2.0
+  },
+  {
+    "id": "57b0fb45-c46d-42c4-87dd-1c2125e625c4",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Chiropractic 345: The Sounds of Pop",
+    "score": 0.0
+  },
+  {
+    "id": "6f276eb0-09f2-4720-9a7c-37fe16a0bb69",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Magic 20: The Wizard and Pee (THE SILLY GOOSE PRANK)",
+    "score": 0.0
+  },
+  {
+    "id": "56e37e8d-e605-4d54-b261-1f08fb8932dd",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Divination 330: Cootie Catcher",
+    "score": 0.0
+  },
+  {
+    "id": "1035b4ea-d3de-4eac-b2c4-5f0db739cab3",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Acting 780: Celebrity impressions",
+    "score": 0.0
+  },
+  {
+    "id": "e7435a02-e3fd-41b1-9d51-0e2bdb3b4010",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Musicology 190: totally normal musical chairs",
+    "score": 1.0
+  },
+  {
+    "id": "1322f6ec-942a-460b-8b82-4617c48dfe61",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Existentialism 80: Assisted Clowning",
+    "score": 1.0
+  },
+  {
+    "id": "3411cfa9-d4f7-45da-b1a0-56ab5653cc28",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Investigation 876: Beanboozled, A Knives Out Mystery",
+    "score": 2.0
+  },
+  {
+    "id": "b5e14227-7563-46e0-91d9-f2ff41cade96",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Customer Service 305: Nosferatu's Call",
+    "score": 0.0
+  },
+  {
+    "id": "8c032904-f5a3-4f7e-8df2-55c1229b3f44",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Mixology 151: Fake ALCHemy",
+    "score": 0.0
+  },
+  {
+    "id": "f58c6d33-d53e-4608-9d30-bd5ebcbd85dd",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Psychology 461: Family Freud",
+    "score": 2.0
+  },
+  {
+    "id": "ed73ed44-158b-4142-8953-f11ea216d7c7",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Streaming 750: Streamer Dad",
+    "score": 2.0
+  },
+  {
+    "id": "618ce615-61b6-4e7d-b643-9ca8ccfdb4ae",
+    "scorecardId": "3104ad7f-7f72-4b9e-9438-43c42fae2e6b",
+    "segmentId": "Film 60: Kindergarten Godfather",
+    "score": 0.0
+  }
+]
