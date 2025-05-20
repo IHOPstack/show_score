@@ -1,0 +1,16 @@
+[
+    {
+        "id": "0001",
+        "name": "The Premiere",
+        "date": "2023-10-15T14:00:00",
+        "theme": "first day of school",
+        "host": "0001"
+    },
+    {
+        "id": "0002",
+        "name": "The April One",
+        "date": "2025-04-17T19:00:00",
+        "theme": "second show slump",
+        "host": "0001"
+    }
+]

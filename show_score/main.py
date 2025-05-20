@@ -16,7 +16,6 @@ import numpy as np
 import json
 import os
 import uuid
-import base64
 from datetime import datetime, timezone
 from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
 
@@ -29,17 +28,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-def base64_2_cv2(base64_string):
-    """Convert a base64 string to a cv2 image"""
-    if "," in base64_string:
-        base64_string = base64_string.split(",")[1]
-
-    img_bytes = base64.b64decode(base64_string)
-    nparr = np.frombuffer(img_bytes, np.uint8)
-    img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
-    return img
 
 
 class DataStore:
@@ -255,17 +243,3 @@ async def submit_multiple_scorecards(
         raise HTTPException(
             status_code=500, detail=f"Error processing scorecards: {str(e)}"
         )
-
-
-import os
-from show_score.services.image_conversions import file_2_cv2
-from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
-
-test_folder = "fu_test_files"
-image_files = os.listdir(test_folder)
-print(image_files)
-for image_file in image_files:
-    rel_path = f"{test_folder}/{image_file}"
-    img = file_2_cv2(rel_path)
-    extractor = GridBasedFormExtractor(debug=True, target_width=1700)
-    form_data = extractor.extract_form_data(img)

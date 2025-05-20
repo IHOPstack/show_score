@@ -1,0 +1,104 @@
+[
+    {
+        "id": "0002-01-03",
+        "showId": "0002",
+        "segmentId": "01",
+        "performanceOrder": 3
+    },
+    {
+        "id": "0002-02-04",
+        "showId": "0002",
+        "segmentId": "02",
+        "performanceOrder": 4
+    },
+    {
+        "id": "0002-03-02",
+        "showId": "0002",
+        "segmentId": "03",
+        "performanceOrder": 2
+    },
+    {
+        "id": "0002-04-01",
+        "showId": "0002",
+        "segmentId": "04",
+        "performanceOrder": 1
+    },
+    {
+        "id": "0002-05-07",
+        "showId": "0002",
+        "segmentId": "05",
+        "performanceOrder": 7
+    },
+    {
+        "id": "0002-06-05",
+        "showId": "0002",
+        "segmentId": "06",
+        "performanceOrder": 5
+    },
+    {
+        "id": "0002-07-06",
+        "showId": "0002",
+        "segmentId": "07",
+        "performanceOrder": 6
+    },
+    {
+        "id": "0002-08-12",
+        "showId": "0002",
+        "segmentId": "08",
+        "performanceOrder": 12
+    },
+    {
+        "id": "0002-09-08",
+        "showId": "0002",
+        "segmentId": "09",
+        "performanceOrder": 8
+    },
+    {
+        "id": "0002-10-09",
+        "showId": "0002",
+        "segmentId": "10",
+        "performanceOrder": 9
+    },
+    {
+        "id": "0002-11-11",
+        "showId": "0002",
+        "segmentId": "11",
+        "performanceOrder": 11
+    },
+    {
+        "id": "0002-12-13",
+        "showId": "0002",
+        "segmentId": "12",
+        "performanceOrder": 13
+    },
+    {
+        "id": "0002-13-12",
+        "showId": "0002",
+        "segmentId": "13",
+        "performanceOrder": 12
+    },
+    {
+        "id": "0002-14-17",
+        "showId": "0002",
+        "segmentId": "14",
+        "performanceOrder": 17
+    },
+    {
+        "id": "0002-15-15",
+        "showId": "0002",
+        "segmentId": "15",
+        "performanceOrder": 15
+    },
+    {
+        "id": "0002-16-16",
+        "showId": "0002",
+        "segmentId": "16",
+        "performanceOrder": 16
+    },
+    {
+        "id": "0002-17-14",
+        "showId": "0002",
+        "segmentId": "17",
+        "performanceOrder": 14
+    }
+]

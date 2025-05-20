@@ -8,7 +8,7 @@ packages = [{include = "show_score"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"
-fastapi = "^0.115.12"
+fastapi = {extras = ["standard"], version = "^0.115.12"}
 opencv-python = "^4.11.0.86"
 thefuzz = "^0.22.1"
 pandas = "^2.2.3"
