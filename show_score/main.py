@@ -1,3 +1,4 @@
+# show_score/main.py
 from fastapi import (
     FastAPI,
     File,
@@ -11,13 +12,17 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Dict, Any, List
-import cv2
+
+# import cv2
 import numpy as np
 import json
 import os
 import uuid
 from datetime import datetime, timezone
-from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
+
+from show_score.routers import shows, showSegments
+
+# from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
 
 app = FastAPI()
 
@@ -29,16 +34,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Include routers
+app.include_router(shows.router)
+app.include_router(showSegments.router)
+
 
 class DataStore:
     def __init__(self):
-        self.data_dir = "./data"
+        self.data_dir = "show_score/data"
         self.scorecards_file = f"{self.data_dir}/scorecards.json"
         self.scores_file = f"{self.data_dir}/scores.json"
         self.image_dir = f"{self.data_dir}/images"
-
-        os.makedirs(self.data_dir, exist_ok=True)
-        os.makedirs(self.image_dir, exist_ok=True)
 
         if not os.path.exists(self.scorecards_file):
             with open(self.scorecards_file, "w") as f:
