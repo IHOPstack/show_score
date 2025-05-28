@@ -1,0 +1,77 @@
+[
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "01"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "02"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "03"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "04"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "05"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "06"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0001",
+        "performer_id": "07"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "01"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "02"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "03"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "04"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "06"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "07"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "08"
+    },
+    {
+        "id": "unique_id",
+        "show_id": "0002",
+        "performer_id": "09"
+    }
+]

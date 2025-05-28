@@ -44,6 +44,12 @@
   {
     "id": "681d89eb-b547-4655-89a4-8d6926f60665",
     "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
+    "segmentId": "0002-01",
+    "score": 1.0
+  },
+  {
+    "id": "681d89eb-b547-4655-89a4-8d6926f60665",
+    "scorecardId": "fb318c8d-bb77-43b2-a986-9c5cdecdbe6c",
     "segmentId": "0002-03",
     "score": 1.0
   },
