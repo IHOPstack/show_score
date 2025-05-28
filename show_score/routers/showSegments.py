@@ -37,7 +37,7 @@ def get_showSegment_score_by_id(showSegment_id: str):
 
     # Get the show and segment IDs
     show_id = show_segment["showId"]
-    segment_id = f"{show_segment['showId']}-{show_segment['segmentId']}"
+    segment_id = show_segment["segmentId"]
 
     # Get scorecards for this show
     scorecard_ids = [sc["id"] for sc in scorecards if sc["showId"] == show_id]
