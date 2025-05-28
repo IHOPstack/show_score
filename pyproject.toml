@@ -15,6 +15,7 @@ pandas = "^2.2.3"
 pytesseract = "^0.3.13"
 matplotlib = "^3.10.3"
 python-multipart = "^0.0.20"
+pytest = "^8.3.5"
 
 
 [build-system]
