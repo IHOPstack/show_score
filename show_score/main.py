@@ -1,4 +1,3 @@
-# show_score/main.py
 from fastapi import (
     FastAPI,
     File,
@@ -13,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Dict, Any, List
 
-# import cv2
+import cv2
 import numpy as np
 import json
 import os
@@ -21,8 +20,10 @@ import uuid
 from datetime import datetime, timezone
 
 from show_score.routers import shows, showSegments
+from show_score.database.database import Database
+from show_score.database.models import Scorecard
 
-# from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
+from show_score.services.GridBasedFormExtractor import GridBasedFormExtractor
 
 app = FastAPI()
 
@@ -34,97 +35,38 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
 app.include_router(shows.router)
 app.include_router(showSegments.router)
 
 
-class DataStore:
-    def __init__(self):
-        self.data_dir = "show_score/data"
-        self.scorecards_file = f"{self.data_dir}/scorecards.json"
-        self.scores_file = f"{self.data_dir}/scores.json"
-        self.image_dir = f"{self.data_dir}/images"
-
-        if not os.path.exists(self.scorecards_file):
-            with open(self.scorecards_file, "w") as f:
-                json.dump([], f)
-
-        if not os.path.exists(self.scores_file):
-            with open(self.scores_file, "w") as f:
-                json.dump([], f)
-
-    def save_scorecard(self, judge_name: str, show_id: str, image_data: bytes) -> dict:
-        """Save a scorecard to storage and return the created record"""
-        with open(self.scorecards_file, "r") as f:
-            scorecards = json.load(f)
-
-        scorecard_id = str(uuid.uuid4())
-
-        submission_date = datetime.now(timezone.utc).isoformat()
-
-        image_filename = f"{scorecard_id}.jpg"
-        image_path = os.path.join(self.image_dir, image_filename)
-
-        # Save JPEG image
-        with open(image_path, "wb") as f:
-            f.write(image_data)
-
-        scorecard = {
-            "id": scorecard_id,
-            "showId": show_id,
-            "judgeName": judge_name,
-            "imageURL": f"images/{image_filename}",
-            "submissionDate": submission_date,
-        }
-
-        scorecards.append(scorecard)
-        with open(self.scorecards_file, "w") as f:
-            json.dump(scorecards, f, indent=2)
-
-        return scorecard
-
-    def save_scores(self, scorecard_id: str, scores_data: List[dict]):
-        """Save scores associated with a scorecard"""
-        with open(self.scores_file, "r") as f:
-            scores = json.load(f)
-
-        for score_data in scores_data:
-            score_entry = {
-                "id": str(uuid.uuid4()),
-                "scorecardId": scorecard_id,
-                "segmentId": score_data["segmentId"],
-                "score": score_data["score"],
-            }
-            scores.append(score_entry)
-
-        with open(self.scores_file, "w") as f:
-            json.dump(scores, f, indent=2)
-
-
 class ScorecardService:
-    def __init__(self, data_store: DataStore):
-        self.data_store = data_store
+    def __init__(self, db: Database):
+        self.db = db
 
     def process_scorecard(
         self, name: str, show_id: str, extracted_data: Dict[str, Any], image_data: bytes
-    ) -> dict:
+    ) -> Scorecard:
         """Process a single scorecard submission"""
-        scorecard = self.data_store.save_scorecard(
+        scorecard = self.db.save_scorecard(
             judge_name=name, show_id=show_id, image_data=image_data
         )
 
         scores_to_save = []
-        for segment_id, value in extracted_data.items():
+        for segment_name, value in extracted_data.items():
             if isinstance(value, (int, float)) and value != -1:
-                scores_to_save.append({"segmentId": segment_id, "score": float(value)})
+                segment = db.get_segment_by_name(segment_name)
+                if segment:
+                    segment_id = segment.id 
+                    scores_to_save.append({"segmentId": segment_id, "score": float(value)})
+                else:
+                    print(f"Warning: show with title '{segment_name}' not found in database")
 
         if scores_to_save:
-            self.data_store.save_scores(scorecard["id"], scores_to_save)
+            self.db.save_scores(scorecard.id, scores_to_save)
 
         return scorecard
 
-    def process_multiple_scorecards(self, submissions: List[dict]) -> List[dict]:
+    def process_multiple_scorecards(self, submissions: List[dict]) -> List[Scorecard]:
         """Process multiple scorecard submissions"""
         results = []
         for submission in submissions:
@@ -138,11 +80,11 @@ class ScorecardService:
         return results
 
 
-data_store = DataStore()
+db = Database()
 
 
 def get_scorecard_service():
-    return ScorecardService(data_store)
+    return ScorecardService(db)
 
 
 class ImageRequest(BaseModel):
@@ -151,28 +93,23 @@ class ImageRequest(BaseModel):
 
 @app.post("/scorecards/evaluate")
 async def process_pass(file: UploadFile = File(...)):
-    # Read image as bytes
     image_data = await file.read()
 
-    # Convert to numpy array for OpenCV processing
     nparr = np.frombuffer(image_data, np.uint8)
     img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
-    # Use your existing GridBasedFormExtractor
     extractor = GridBasedFormExtractor(debug=False, target_width=1700)
     form_data = extractor.extract_form_data(img)
 
     # Convert verification image to JPEG bytes
     _, buffer = cv2.imencode(".jpg", form_data["verification_image"])
 
-    # Prepare JSON metadata
     metadata = {
         "extracted_data": form_data["extracted_data"],
         "name": form_data.get("name", ""),
         "show_id": form_data.get("show_id", ""),
     }
 
-    # Return the JPEG image with metadata in headers
     return Response(
         content=buffer.tobytes(),
         media_type="image/jpeg",
@@ -187,17 +124,13 @@ async def submit_scorecard(
     service: ScorecardService = Depends(get_scorecard_service),
 ):
     try:
-        # Read the image data
         image_data = await image.read()
-
-        # Parse the JSON data
         scorecard_data = json.loads(data)
 
-        # Process the scorecard
         result = service.process_scorecard(
             name=scorecard_data.get("name", ""),
             show_id=scorecard_data.get("showId", ""),
-            extracted_data=scorecard_data.get("extractedData", {}),
+            extracted_data=scorecard_data.get("extracted_data", {}),
             image_data=image_data,
         )
 
@@ -213,24 +146,18 @@ async def submit_multiple_scorecards(
     request: Request, service: ScorecardService = Depends(get_scorecard_service)
 ):
     try:
-        # Parse the multipart form data
         form_data = await request.form()
-
-        # Get the count of scorecards
         count = int(form_data.get("count", "0"))
 
         submissions = []
         for i in range(count):
-            # Get image file and data for each scorecard
             image_key = f"image_{i}"
             data_key = f"data_{i}"
 
             if image_key in form_data and data_key in form_data:
-                # Read the image data
                 image_file = form_data[image_key]
                 image_data = await image_file.read()
 
-                # Parse the JSON data
                 scorecard_data = json.loads(form_data[data_key])
 
                 submissions.append(
@@ -242,7 +169,6 @@ async def submit_multiple_scorecards(
                     }
                 )
 
-        # Process all submissions
         results = service.process_multiple_scorecards(submissions)
         return results
     except Exception as e:
