@@ -15,9 +15,6 @@ from typing import Dict, Any, List
 import cv2
 import numpy as np
 import json
-import os
-import uuid
-from datetime import datetime, timezone
 
 from show_score.routers import shows, showSegments
 from show_score.database.database import Database

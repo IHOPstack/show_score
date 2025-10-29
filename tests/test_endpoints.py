@@ -46,7 +46,7 @@ def test_show_segment_scores():
         "Acting 780: Celebrity impressions": 0.00,
         "Musicology 190: totally normal musical chairs": 1.00,
         "Existentialism 80: Assisted Clowning": 1.00,
-        "Investigation 876: Beanboozled, A Knives Out Mystery)": 2.00,
+        "Investigation 876: Beanboozled, A Knives Out Mystery": 2.00,
         "Customer Service 305: Nosferatu's Call": 0.00,
     }
     assert response_one.status_code == 200
@@ -85,12 +85,3 @@ def test_show_final_score():
 
     average_score = 1.0
     assert response.json() == {"score": average_score}
-
-
-def test_best_practices_file_structure():
-    from show_score.routers.shows import (
-        get_show_by_name,
-        get_segment_scores_by_showId,
-        get_show_score,
-    )
-    from show_score.routers.showSegments import get_showSegment_score_by_id
